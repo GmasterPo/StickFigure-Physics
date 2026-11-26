@@ -1,0 +1,165 @@
+{
+  "format": "stickfigure-atlas",
+  "version": "1.0",
+  "image": "impacts.png",
+  "cell": {
+    "width": 128,
+    "height": 128
+  },
+  "columns": 8,
+  "rows": 8,
+  "scale": 0.7,
+  "origin": {
+    "x": 64,
+    "y": 82
+  },
+  "license": "MIT",
+  "animations": {
+    "knockback-slide": {
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "fps": 20,
+      "loop": "once",
+      "events": [
+        {
+          "frame": 1,
+          "name": "impact"
+        },
+        {
+          "frame": 6,
+          "name": "re-plant"
+        }
+      ]
+    },
+    "knockback-air": {
+      "frames": [
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "fps": 20,
+      "loop": "once",
+      "events": [
+        {
+          "frame": 0,
+          "name": "impact"
+        },
+        {
+          "frame": 8,
+          "name": "apex"
+        },
+        {
+          "frame": 13,
+          "name": "land"
+        }
+      ]
+    },
+    "ground-bounce": {
+      "frames": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "fps": 20,
+      "loop": "once",
+      "events": [
+        {
+          "frame": 1,
+          "name": "contact"
+        },
+        {
+          "frame": 4,
+          "name": "contact"
+        },
+        {
+          "frame": 7,
+          "name": "contact"
+        }
+      ]
+    },
+    "wall-impact": {
+      "frames": [
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "fps": 20,
+      "loop": "once",
+      "events": [
+        {
+          "frame": 1,
+          "name": "wall-contact"
+        },
+        {
+          "frame": 6,
+          "name": "slide-down"
+        }
+      ]
+    },
+    "environmental-push": {
+      "frames": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ],
+      "fps": 20,
+      "loop": "once",
+      "events": [
+        {
+          "frame": 2,
+          "name": "push"
+        },
+        {
+          "frame": 7,
+          "name": "recover"
+        }
+      ]
+    }
+  }
+}

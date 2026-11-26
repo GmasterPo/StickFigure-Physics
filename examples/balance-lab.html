@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StickFigure Physics — Balance Lab</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #080b11; color: #e7eef8; font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 16px 20px 6px; }
+  h1 { margin: 0 0 4px; font-size: 18px; }
+  header p { margin: 0; color: #93a3b8; max-width: 78ch; }
+  canvas { display: block; margin: 10px 20px; border: 1px solid #1b2534; border-radius: 12px; background: #080b11; max-width: calc(100% - 40px); }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; padding: 6px 20px; }
+  button { background: #16202e; color: #d9e7f7; border: 1px solid #253449; border-radius: 8px; padding: 7px 12px; font: inherit; cursor: pointer; }
+  label { color: #93a3b8; font-size: 12px; display: flex; gap: 10px; align-items: center; }
+  input[type=range] { width: 220px; }
+  #hud { padding: 10px 20px 8px; font: 12px ui-monospace, monospace; color: #8fa3bb; }
+  #meter { margin: 0 20px 24px; height: 12px; border-radius: 999px; background: #111a26; border: 1px solid #1f2c3d; overflow: hidden; max-width: 520px; }
+  #meterFill { height: 100%; width: 100%; background: linear-gradient(90deg, #f87171, #fbbf24 45%, #34d399); transition: width 60ms linear; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Balance lab</h1>
+  <p>
+    <code>centerOfMass</code> over the ragdoll's particles, <code>supportPolygon</code> over the joints touching the floor,
+    <code>stability</code> and <code>lean</code> from those two. Push the body with the wind slider and watch which reaction clip
+    <code>balanceClipFor()</code> recommends.
+  </p>
+</header>
+<canvas id="stage"></canvas>
+<div class="bar">
+  <label>wind <input id="wind" type="range" min="-900" max="900" step="10" value="0" /><span id="windLabel">0</span></label>
+  <button id="gust">Gust</button>
+  <button id="pin">Release hips</button>
+  <button id="reset">Reset</button>
+</div>
+<div id="hud"></div>
+<div id="meter"><div id="meterFill"></div></div>
+
+<script type="module">
+import { CanvasRenderer, clamp } from '../vendor/stickfigure-engine.mjs';
+import { Ragdoll, VerletWorld, BalanceMeter, balanceClipFor, centerOfMass, supportPolygon } from '../src/index.js';
+
+const W = 900;
+const H = 460;
+const GROUND = 380;
+const SCALE = 1.8;
+
+const canvas = document.getElementById('stage');
+const renderer = new CanvasRenderer(canvas, { style: { stroke: '#eef2f8', farStroke: '#7c8da3' } });
+renderer.resize(W, H);
+
+const windEl = document.getElementById('wind');
+const windLabel = document.getElementById('windLabel');
+const meterFill = document.getElementById('meterFill');
+const hud = document.getElementById('hud');
+
+const world = new VerletWorld({
+  gravity: 2400,
+  groundY: GROUND,
+  friction: 0.6,
+  restitution: 0.1,
+  bounds: { minX: W / 2 - 300, maxX: W / 2 + 300 },
+});
+let ragdoll = null;
+const meter = new BalanceMeter({ margin: 16, smoothing: 8 });
+
+function spawn() {
+  const fresh = new VerletWorld({
+    gravity: 2400,
+    groundY: GROUND,
+    friction: 0.6,
+    restitution: 0.1,
+    bounds: { minX: 120, maxX: W - 120 },
+  });
+  ragdoll = new Ragdoll({ world: fresh, x: W / 2, y: GROUND - 44 * SCALE, scale: SCALE });
+  ragdoll.pinRoot();
+  meter.reset();
+  pinned = true;
+  pinEl.textContent = 'Release hips';
+}
+
+let pinned = true;
+const pinEl = document.getElementById('pin');
+
+document.getElementById('reset').onclick = spawn;
+document.getElementById('gust').onclick = () => {
+  ragdoll.blast({ x: ragdoll.worldPoint('chest').x - 120, y: ragdoll.worldPoint('chest').y, radius: 140, force: 700, upBias: 0 });
+};
+pinEl.onclick = () => {
+  pinned = !pinned;
+  if (pinned) ragdoll.pinRoot();
+  else ragdoll.unpinRoot();
+  pinEl.textContent = pinned ? 'Release hips' : 'Pin hips';
+};
+windEl.oninput = () => { windLabel.textContent = windEl.value; };
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.033, (now - last) / 1000);
+  last = now;
+
+  const wind = Number(windEl.value);
+  if (wind !== 0) ragdoll.impulse('chest', wind, 0, dt);
+  ragdoll.step(dt);
+
+  const points = Object.values(ragdoll.points);
+  const com = centerOfMass(points);
+  const result = meter.update(dt, { com, contacts: points, groundY: GROUND });
+  const support = result.support;
+
+  renderer.clear('#080b11');
+  const ctx = renderer.ctx;
+  ctx.save();
+  ctx.strokeStyle = '#1c2636';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(40, GROUND);
+  ctx.lineTo(W - 40, GROUND);
+  ctx.stroke();
+
+  if (support.contacts > 0) {
+    ctx.strokeStyle = 'rgba(52,211,153,0.9)';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.moveTo(support.minX, GROUND + 3);
+    ctx.lineTo(support.maxX, GROUND + 3);
+    ctx.stroke();
+  }
+
+  ctx.setLineDash([5, 5]);
+  ctx.strokeStyle = 'rgba(248,113,113,0.5)';
+  ctx.beginPath();
+  ctx.moveTo(com.x, com.y);
+  ctx.lineTo(com.x, GROUND);
+  ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+
+  renderer.draw(ragdoll.toPose(), { x: ragdoll.origin.x, y: ragdoll.origin.y, scale: ragdoll.scale, facing: 1 });
+
+  ctx.save();
+  ctx.fillStyle = '#f87171';
+  ctx.beginPath();
+  ctx.arc(com.x, com.y, 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#64748b';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText('COM', com.x + 8, com.y + 4);
+  ctx.restore();
+
+  const reaction = balanceClipFor(meter.value);
+  meterFill.style.width = `${clamp(meter.value) * 100}%`;
+  hud.textContent = `stability ${meter.value.toFixed(2)} · lean ${meter.lean.toFixed(1)}px · support ${support.width.toFixed(0)}px (${support.contacts} contacts) · reaction ${reaction ?? 'stable'} · ${meter.falling ? 'FALLING' : 'balanced'} · hips ${pinned ? 'pinned' : 'free'}`;
+
+  requestAnimationFrame(frame);
+}
+
+spawn();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

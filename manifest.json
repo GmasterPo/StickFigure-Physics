@@ -1,0 +1,900 @@
+{
+  "format": "stickfigure-manifest",
+  "version": "1.0",
+  "generatedBy": "tools/bake-lib.mjs",
+  "generatedAt": "2026-11-26",
+  "repository": {
+    "name": "StickFigure-Physics",
+    "description": "Ragdoll, joint, collision, knockback, momentum, gravity, balance, fall, recovery and environmental reaction systems for stick-figure games, with verlet physics and matching animation clips.",
+    "url": "https://github.com/GmasterPo/StickFigure-Physics",
+    "keywords": [
+      "stick-figure",
+      "ragdoll",
+      "verlet",
+      "physics",
+      "knockback",
+      "balance",
+      "canvas",
+      "javascript"
+    ]
+  },
+  "license": "MIT",
+  "skeleton": "stick-humanoid",
+  "engine": {
+    "name": "StickFigure-Animation-Engine",
+    "version": "^1.0.0",
+    "url": "https://github.com/GmasterPo/StickFigure-Animation-Engine"
+  },
+  "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+  "relatedRepositories": [
+    {
+      "name": "StickFigure-Animation-Engine",
+      "role": "runtime, rig, renderers, state machine"
+    },
+    {
+      "name": "StickFigure-Combat",
+      "role": "strikes, hitboxes, knockdowns and KO"
+    },
+    {
+      "name": "StickFigure-Movement",
+      "role": "locomotion and platforming controller"
+    }
+  ],
+  "bake": {
+    "fps": 20,
+    "cell": 128,
+    "scale": 0.7,
+    "originX": 64,
+    "originY": 82
+  },
+  "stats": {
+    "animations": 14,
+    "totalDuration": 9.35,
+    "byAction": {
+      "knockback": 2,
+      "fall": 3,
+      "impact": 4,
+      "getup": 3,
+      "balance": 2
+    },
+    "byStyle": {
+      "realistic": 14
+    },
+    "byLicense": {
+      "MIT": 14
+    }
+  },
+  "tags": [
+    "absorb",
+    "airborne",
+    "arms",
+    "backward",
+    "balance",
+    "bounce",
+    "catch",
+    "collision",
+    "dramatic",
+    "environment",
+    "escape",
+    "explosion",
+    "fall",
+    "force",
+    "forward",
+    "getup",
+    "gravity",
+    "ground",
+    "grounded",
+    "heavy",
+    "impact",
+    "kneel",
+    "knockback",
+    "knockdown",
+    "landing",
+    "loop",
+    "prone",
+    "ragdoll-handoff",
+    "reaction",
+    "recovery",
+    "restitution",
+    "roll",
+    "slide",
+    "slump",
+    "spin",
+    "step",
+    "teeter",
+    "trail",
+    "wakeup",
+    "wall",
+    "wind"
+  ],
+  "categories": [
+    {
+      "id": "impacts",
+      "label": "Impacts & Knockback",
+      "description": "Grounded and airborne knockback, wall impact, ground bounce and environmental pushes.",
+      "count": 5
+    },
+    {
+      "id": "falls",
+      "label": "Falls & Landings",
+      "description": "Tumble, backward and forward falls, plus the heavy drop landing.",
+      "count": 4
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery",
+      "description": "Getups from prone and kneeling, and the backward recovery roll.",
+      "count": 3
+    },
+    {
+      "id": "balance",
+      "label": "Balance",
+      "description": "Teetering wobble and the catch step.",
+      "count": 2
+    }
+  ],
+  "atlases": {
+    "impacts": "impacts.json",
+    "falls": "falls.json",
+    "recovery": "recovery.json",
+    "balance": "balance.json"
+  },
+  "animations": [
+    {
+      "id": "knockback-slide",
+      "name": "Knockback Slide",
+      "action": "knockback",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.5,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "knockback",
+        "grounded",
+        "slide",
+        "reaction"
+      ],
+      "description": "Grounded knockback: the hit lands, the torso whips back and the feet slide across the floor before the fighter re-plants. Pairs with the verlet world’s friction values.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/knockback-slide.json",
+        "svg": "assets/svg/knockback-slide.svg",
+        "spritesheet": "assets/spritesheets/impacts.png",
+        "atlas": "assets/spritesheets/impacts.json"
+      },
+      "sheet": {
+        "group": "impacts",
+        "frames": 11,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.04,
+          "name": "impact"
+        },
+        {
+          "time": 0.3,
+          "name": "re-plant"
+        }
+      ],
+      "moves": {
+        "profile": "medium",
+        "friction": 0.55,
+        "slide": true
+      }
+    },
+    {
+      "id": "knockback-air",
+      "name": "Air Knockback",
+      "action": "knockback",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.7,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "knockback",
+        "airborne",
+        "trail",
+        "heavy"
+      ],
+      "description": "Airborne knockback with the body arched and the legs trailing behind the impact. Ends in a landing crouch so it can chain into a getup.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/knockback-air.json",
+        "svg": "assets/svg/knockback-air.svg",
+        "spritesheet": "assets/spritesheets/impacts.png",
+        "atlas": "assets/spritesheets/impacts.json"
+      },
+      "sheet": {
+        "group": "impacts",
+        "frames": 15,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.02,
+          "name": "impact"
+        },
+        {
+          "time": 0.42,
+          "name": "apex"
+        },
+        {
+          "time": 0.66,
+          "name": "land"
+        }
+      ],
+      "moves": {
+        "profile": "heavy",
+        "gravity": 2200,
+        "air": true
+      }
+    },
+    {
+      "id": "tumble-fall",
+      "name": "Tumble Fall",
+      "action": "fall",
+      "style": "realistic",
+      "complexity": 5,
+      "duration": 0.9,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "fall",
+        "spin",
+        "ragdoll-handoff",
+        "dramatic"
+      ],
+      "description": "Two full backward rotations through the air with the limbs flailing, finishing flat on the back. The final frame is a clean ragdoll hand-off pose.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/tumble-fall.json",
+        "svg": "assets/svg/tumble-fall.svg",
+        "spritesheet": "assets/spritesheets/falls.png",
+        "atlas": "assets/spritesheets/falls.json"
+      },
+      "sheet": {
+        "group": "falls",
+        "frames": 19,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.06,
+          "name": "launch"
+        },
+        {
+          "time": 0.72,
+          "name": "body-ground"
+        },
+        {
+          "time": 0.86,
+          "name": "settle"
+        }
+      ],
+      "moves": {
+        "profile": "blast",
+        "handoff": true,
+        "groundTime": 1.2,
+        "rootRotationWraps": true
+      }
+    },
+    {
+      "id": "fall-back",
+      "name": "Fall Backwards",
+      "action": "fall",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.6,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "fall",
+        "backward",
+        "knockdown",
+        "ground"
+      ],
+      "description": "Straight backward fall: hips drop first, the back takes the impact and the body settles supine.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/fall-back.json",
+        "svg": "assets/svg/fall-back.svg",
+        "spritesheet": "assets/spritesheets/falls.png",
+        "atlas": "assets/spritesheets/falls.json"
+      },
+      "sheet": {
+        "group": "falls",
+        "frames": 13,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.05,
+          "name": "stagger"
+        },
+        {
+          "time": 0.32,
+          "name": "body-ground"
+        }
+      ],
+      "moves": {
+        "profile": "heavy",
+        "handoff": true,
+        "fall": "back"
+      }
+    },
+    {
+      "id": "fall-forward",
+      "name": "Fall Forwards",
+      "action": "fall",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.6,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "fall",
+        "forward",
+        "prone",
+        "ground"
+      ],
+      "description": "Forward fall: the knees buckle, the arms reach out too late and the body lands prone.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/fall-forward.json",
+        "svg": "assets/svg/fall-forward.svg",
+        "spritesheet": "assets/spritesheets/falls.png",
+        "atlas": "assets/spritesheets/falls.json"
+      },
+      "sheet": {
+        "group": "falls",
+        "frames": 13,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.05,
+          "name": "buckle"
+        },
+        {
+          "time": 0.34,
+          "name": "body-ground"
+        }
+      ],
+      "moves": {
+        "profile": "heavy",
+        "handoff": true,
+        "fall": "forward"
+      }
+    },
+    {
+      "id": "ground-bounce",
+      "name": "Ground Bounce",
+      "action": "impact",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.5,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "impact",
+        "bounce",
+        "restitution",
+        "ground"
+      ],
+      "description": "Body rebounds off the floor with decreasing energy. Three contacts, each smaller than the last, ending at rest — the reference for a restitution-driven bounce.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/ground-bounce.json",
+        "svg": "assets/svg/ground-bounce.svg",
+        "spritesheet": "assets/spritesheets/impacts.png",
+        "atlas": "assets/spritesheets/impacts.json"
+      },
+      "sheet": {
+        "group": "impacts",
+        "frames": 11,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.06,
+          "name": "contact"
+        },
+        {
+          "time": 0.2,
+          "name": "contact"
+        },
+        {
+          "time": 0.34,
+          "name": "contact"
+        }
+      ],
+      "moves": {
+        "restitution": 0.35,
+        "contacts": 3
+      }
+    },
+    {
+      "id": "wall-impact",
+      "name": "Wall Impact",
+      "action": "impact",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.45,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "impact",
+        "wall",
+        "collision",
+        "slump"
+      ],
+      "description": "Airborne collision with a wall: the body compresses against the surface, then slides down into a slump. Use it as the visual half of a wall collision response.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/wall-impact.json",
+        "svg": "assets/svg/wall-impact.svg",
+        "spritesheet": "assets/spritesheets/impacts.png",
+        "atlas": "assets/spritesheets/impacts.json"
+      },
+      "sheet": {
+        "group": "impacts",
+        "frames": 10,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.04,
+          "name": "wall-contact"
+        },
+        {
+          "time": 0.3,
+          "name": "slide-down"
+        }
+      ],
+      "moves": {
+        "collider": "wall",
+        "restitution": 0.15,
+        "slide": true
+      }
+    },
+    {
+      "id": "getup-prone",
+      "name": "Getup From Prone",
+      "action": "getup",
+      "style": "realistic",
+      "complexity": 4,
+      "duration": 0.9,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "getup",
+        "prone",
+        "recovery",
+        "wakeup"
+      ],
+      "description": "Push-up recovery from face-down: hands plant, hips rise, one knee comes under the body and the fighter stands. Starts exactly where the prone fall ends.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/getup-prone.json",
+        "svg": "assets/svg/getup-prone.svg",
+        "spritesheet": "assets/spritesheets/recovery.png",
+        "atlas": "assets/spritesheets/recovery.json"
+      },
+      "sheet": {
+        "group": "recovery",
+        "frames": 19,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.18,
+          "name": "push"
+        },
+        {
+          "time": 0.44,
+          "name": "knee-under"
+        },
+        {
+          "time": 0.78,
+          "name": "stand"
+        }
+      ],
+      "moves": {
+        "wakeup": true,
+        "invulnerableUntil": 0.55
+      }
+    },
+    {
+      "id": "getup-kneel",
+      "name": "Getup From Knee",
+      "action": "getup",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.8,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "getup",
+        "kneel",
+        "recovery",
+        "wakeup"
+      ],
+      "description": "From a single knee to standing: drive through the front leg while the arms clear the guard.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/getup-kneel.json",
+        "svg": "assets/svg/getup-kneel.svg",
+        "spritesheet": "assets/spritesheets/recovery.png",
+        "atlas": "assets/spritesheets/recovery.json"
+      },
+      "sheet": {
+        "group": "recovery",
+        "frames": 17,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.1,
+          "name": "drive"
+        },
+        {
+          "time": 0.6,
+          "name": "stand"
+        }
+      ],
+      "moves": {
+        "wakeup": true,
+        "invulnerableUntil": 0.45
+      }
+    },
+    {
+      "id": "recovery-roll",
+      "name": "Recovery Roll",
+      "action": "getup",
+      "style": "realistic",
+      "complexity": 4,
+      "duration": 0.7,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "getup",
+        "roll",
+        "recovery",
+        "escape"
+      ],
+      "description": "Backward shoulder roll that returns the fighter to their feet with momentum intact. Carries a full root rotation and a small backward travel.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/recovery-roll.json",
+        "svg": "assets/svg/recovery-roll.svg",
+        "spritesheet": "assets/spritesheets/recovery.png",
+        "atlas": "assets/spritesheets/recovery.json"
+      },
+      "sheet": {
+        "group": "recovery",
+        "frames": 15,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.1,
+          "name": "tuck"
+        },
+        {
+          "time": 0.48,
+          "name": "feet-under"
+        }
+      ],
+      "moves": {
+        "wakeup": true,
+        "travel": -34,
+        "rootRotationWraps": true
+      }
+    },
+    {
+      "id": "balance-wobble",
+      "name": "Balance Wobble",
+      "action": "balance",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 1.2,
+      "loop": "loop",
+      "speed": 1,
+      "tags": [
+        "balance",
+        "loop",
+        "teeter",
+        "arms"
+      ],
+      "description": "Teetering on the edge of balance with the arms windmilling. Loops while the stability meter is low, then blends into a stumble or a fall.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/balance-wobble.json",
+        "svg": "assets/svg/balance-wobble.svg",
+        "spritesheet": "assets/spritesheets/balance.png",
+        "atlas": "assets/spritesheets/balance.json"
+      },
+      "sheet": {
+        "group": "balance",
+        "frames": 25,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.3,
+          "name": "wobble"
+        },
+        {
+          "time": 0.9,
+          "name": "wobble"
+        }
+      ],
+      "moves": {
+        "balance": true,
+        "stability": 0.4
+      }
+    },
+    {
+      "id": "stumble-step",
+      "name": "Stumble Step",
+      "action": "balance",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.6,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "balance",
+        "step",
+        "catch",
+        "recovery"
+      ],
+      "description": "One desperate catch step: the body pitches forward, the trailing leg swings through and plants wide. Restores balance and ends ready to fight.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/stumble-step.json",
+        "svg": "assets/svg/stumble-step.svg",
+        "spritesheet": "assets/spritesheets/balance.png",
+        "atlas": "assets/spritesheets/balance.json"
+      },
+      "sheet": {
+        "group": "balance",
+        "frames": 13,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.08,
+          "name": "pitch"
+        },
+        {
+          "time": 0.26,
+          "name": "catch-step"
+        }
+      ],
+      "moves": {
+        "balance": true,
+        "stability": 0.25,
+        "recovers": true
+      }
+    },
+    {
+      "id": "drop-land",
+      "name": "Drop Land",
+      "action": "impact",
+      "style": "realistic",
+      "complexity": 2,
+      "duration": 0.4,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "landing",
+        "impact",
+        "absorb",
+        "gravity"
+      ],
+      "description": "Heavy two-foot landing: knees fold, hips drop and both hands touch down. The reference clip for large vertical impacts.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/drop-land.json",
+        "svg": "assets/svg/drop-land.svg",
+        "spritesheet": "assets/spritesheets/falls.png",
+        "atlas": "assets/spritesheets/falls.json"
+      },
+      "sheet": {
+        "group": "falls",
+        "frames": 9,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.02,
+          "name": "contact"
+        },
+        {
+          "time": 0.1,
+          "name": "absorb"
+        }
+      ],
+      "moves": {
+        "impact": "hard",
+        "restitution": 0.1
+      }
+    },
+    {
+      "id": "environmental-push",
+      "name": "Environmental Push",
+      "action": "impact",
+      "style": "realistic",
+      "complexity": 3,
+      "duration": 0.5,
+      "loop": "once",
+      "speed": 1,
+      "tags": [
+        "environment",
+        "wind",
+        "explosion",
+        "force"
+      ],
+      "description": "Bracing against a force: wind, an explosion or a moving platform. The body leans into the push, arms up, feet dragging, then recovers.",
+      "source": "original-procedural",
+      "license": "MIT",
+      "attribution": "Original procedural animation and physics authored for the StickFigure Animation Ecosystem. MIT licensed.",
+      "formats": [
+        "json",
+        "js",
+        "svg",
+        "spritesheet"
+      ],
+      "engine": "StickFigure-Animation-Engine",
+      "files": {
+        "json": "animations/environmental-push.json",
+        "svg": "assets/svg/environmental-push.svg",
+        "spritesheet": "assets/spritesheets/impacts.png",
+        "atlas": "assets/spritesheets/impacts.json"
+      },
+      "sheet": {
+        "group": "impacts",
+        "frames": 11,
+        "fps": 20
+      },
+      "events": [
+        {
+          "time": 0.08,
+          "name": "push"
+        },
+        {
+          "time": 0.34,
+          "name": "recover"
+        }
+      ],
+      "moves": {
+        "force": {
+          "x": -420,
+          "y": -60
+        },
+        "environment": "wind"
+      }
+    }
+  ]
+}

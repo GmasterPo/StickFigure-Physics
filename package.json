@@ -1,0 +1,43 @@
+{
+  "name": "stickfigure-physics",
+  "version": "1.0.0",
+  "description": "Verlet ragdolls, joint limits, collision response, knockback, momentum, gravity, balance analysis, fall reactions, recovery and environmental interactions for stick-figure HTML5 games.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src/",
+    "animations/",
+    "assets/",
+    "documentation/",
+    "examples/",
+    "vendor/",
+    "manifest.json",
+    "README.md",
+    "LICENSE",
+    "ATTRIBUTION.md"
+  ],
+  "scripts": {
+    "build": "node tools/build-assets.mjs",
+    "test": "node tests/smoke.mjs",
+    "start": "node tools/serve.mjs",
+    "sync-vendor": "node tools/sync-vendor.mjs"
+  },
+  "keywords": [
+    "stick-figure",
+    "ragdoll",
+    "verlet",
+    "physics",
+    "knockback",
+    "balance",
+    "collision-response",
+    "javascript",
+    "canvas"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}

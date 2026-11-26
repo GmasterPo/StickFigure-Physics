@@ -1,0 +1,21 @@
+<svg style="background:#f7f9fc" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Ground Bounce — impact">
+<g transform="translate(100 134.4196216071077) scale(1.45 1.45) translate(0 21.1171875)" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<line x1="0.00" y1="21.12" x2="19.49" y2="25.61" stroke="#94a3b8" stroke-width="8.5"/>
+<line x1="19.49" y1="25.61" x2="39.22" y2="28.89" stroke="#94a3b8" stroke-width="7.5"/>
+<line x1="39.22" y1="28.89" x2="39.76" y2="19.91" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="-40.63" y1="15.69" x2="-47.14" y2="-0.02" stroke="#94a3b8" stroke-width="6"/>
+<line x1="-47.14" y1="-0.02" x2="-60.51" y2="-6.82" stroke="#94a3b8" stroke-width="5.5"/>
+<line x1="-60.51" y1="-6.82" x2="-64.61" y2="-9.68" stroke="#94a3b8" stroke-width="4.5"/>
+<line x1="0.00" y1="21.12" x2="-5.96" y2="20.39" stroke="#0f172a" stroke-width="10"/>
+<line x1="-5.96" y1="20.39" x2="-27.56" y2="16.22" stroke="#0f172a" stroke-width="10"/>
+<line x1="-27.56" y1="16.22" x2="-45.34" y2="13.43" stroke="#0f172a" stroke-width="11"/>
+<line x1="-45.34" y1="13.43" x2="-50.25" y2="12.48" stroke="#0f172a" stroke-width="7"/>
+<circle cx="-62.03" cy="10.20" r="8.5" fill="#0f172a" stroke="none"/>
+<line x1="-50.25" y1="12.48" x2="-62.03" y2="10.20" stroke="#0f172a" stroke-width="6"/>
+<line x1="0.00" y1="21.12" x2="19.18" y2="26.79" stroke="#0f172a" stroke-width="8.5"/>
+<line x1="19.18" y1="26.79" x2="38.63" y2="31.43" stroke="#0f172a" stroke-width="7.5"/>
+<line x1="38.63" y1="31.43" x2="40.42" y2="22.61" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="-40.17" y1="12.72" x2="-44.43" y2="-3.74" stroke="#0f172a" stroke-width="6"/>
+<line x1="-44.43" y1="-3.74" x2="-56.72" y2="-12.33" stroke="#0f172a" stroke-width="5.5"/>
+<line x1="-56.72" y1="-12.33" x2="-61.10" y2="-14.75" stroke="#0f172a" stroke-width="4.5"/>
+</g></svg>

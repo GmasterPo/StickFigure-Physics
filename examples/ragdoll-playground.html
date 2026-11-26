@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>StickFigure Physics — Ragdoll Playground</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #080b11; color: #e7eef8; font: 14px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  header { padding: 16px 20px 6px; }
+  h1 { margin: 0 0 4px; font-size: 18px; }
+  header p { margin: 0; color: #93a3b8; max-width: 78ch; }
+  canvas { display: block; margin: 10px 20px; border: 1px solid #1b2534; border-radius: 12px; background: #080b11; cursor: crosshair; max-width: calc(100% - 40px); }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; padding: 6px 20px; }
+  button { background: #16202e; color: #d9e7f7; border: 1px solid #253449; border-radius: 8px; padding: 7px 12px; font: inherit; cursor: pointer; }
+  button:hover { background: #1d2939; }
+  label { color: #93a3b8; font-size: 12px; display: flex; gap: 10px; align-items: center; }
+  input[type=range] { width: 170px; }
+  #hud { padding: 10px 20px 24px; font: 12px ui-monospace, monospace; color: #8fa3bb; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ragdoll playground</h1>
+  <p>
+    A verlet ragdoll built from the same 18-bone rig: joint constraints, angular stiffness, ground and wall collisions. Click anywhere
+    to blast the doll away from the cursor; use the buttons for punches and launches.
+  </p>
+</header>
+<canvas id="stage"></canvas>
+<div class="bar">
+  <button id="punch">Punch</button>
+  <button id="launch">Launch</button>
+  <button id="sweep">Sweep legs</button>
+  <button id="reset">Reset</button>
+  <label><input type="checkbox" id="joints" /> show joints</label>
+  <label>gravity <input id="gravity" type="range" min="0" max="4200" step="50" value="2400" /><span id="gravityLabel"></span></label>
+</div>
+<div id="hud"></div>
+
+<script type="module">
+import { CanvasRenderer } from '../vendor/stickfigure-engine.mjs';
+import { Ragdoll, VerletWorld, centerOfMass } from '../src/index.js';
+
+const W = 940;
+const H = 470;
+const GROUND = 380;
+const SCALE = 1.7;
+const HOME = { x: 0, y: GROUND - 44 * SCALE };
+
+const canvas = document.getElementById('stage');
+const renderer = new CanvasRenderer(canvas, { style: { stroke: '#e2e8f0', farStroke: '#7c8da3' } });
+renderer.resize(W, H);
+
+let ragdoll = null;
+
+function spawn() {
+  const world = new VerletWorld({
+    gravity: Number(gravityEl.value),
+    groundY: GROUND,
+    friction: 0.5,
+    restitution: 0.22,
+    bounds: { minX: 60, maxX: W - 60 },
+  });
+  ragdoll = new Ragdoll({ world, x: HOME.x, y: HOME.y, scale: SCALE, stiffness: 1 });
+  ragdoll.world.step(1 / 60);
+  gravityEl.value = String(world.gravity);
+  gravityLabel.textContent = `${world.gravity}`;
+}
+
+const gravityEl = document.getElementById('gravity');
+const gravityLabel = document.getElementById('gravityLabel');
+const jointsEl = document.getElementById('joints');
+const hud = document.getElementById('hud');
+
+document.getElementById('reset').onclick = spawn;
+document.getElementById('punch').onclick = () => {
+  const chest = ragdoll.worldPoint('chest');
+  ragdoll.blast({ x: chest.x - 70, y: chest.y, radius: 120, force: 1100, upBias: 0.1 });
+};
+document.getElementById('launch').onclick = () => {
+  const chest = ragdoll.worldPoint('chest');
+  ragdoll.blast({ x: chest.x, y: chest.y + 40, radius: 130, force: 1500, upBias: -0.5 });
+};
+document.getElementById('sweep').onclick = () => {
+  const foot = ragdoll.worldPoint('foot.L');
+  ragdoll.blast({ x: foot.x, y: foot.y - 10, radius: 90, force: 900, upBias: 0.6 });
+};
+gravityEl.oninput = () => {
+  ragdoll.world.gravity = Number(gravityEl.value);
+  gravityLabel.textContent = `${ragdoll.world.gravity}`;
+};
+
+function toCanvas(event) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: ((event.clientX - rect.left) / rect.width) * W,
+    y: ((event.clientY - rect.top) / rect.height) * H,
+  };
+}
+canvas.addEventListener('pointerdown', (event) => {
+  const point = toCanvas(event);
+  ragdoll.blast({ x: point.x, y: point.y, radius: 130, force: 1300, upBias: 0.15 });
+});
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.033, (now - last) / 1000);
+  last = now;
+  ragdoll.step(dt);
+
+  renderer.clear('#080b11');
+  const ctx = renderer.ctx;
+  ctx.save();
+  ctx.strokeStyle = '#1c2636';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(40, GROUND);
+  ctx.lineTo(W - 40, GROUND);
+  ctx.stroke();
+  ctx.strokeStyle = '#141d29';
+  for (let x = 60; x < W - 60; x += 60) {
+    ctx.beginPath();
+    ctx.moveTo(x, GROUND);
+    ctx.lineTo(x + 16, GROUND + 10);
+    ctx.stroke();
+  }
+  ctx.restore();
+
+  renderer.draw(ragdoll.toPose(), { x: ragdoll.origin.x, y: ragdoll.origin.y, scale: ragdoll.scale, facing: 1 });
+
+  if (jointsEl.checked) {
+    ctx.save();
+    for (const point of Object.values(ragdoll.points)) {
+      ctx.fillStyle = point.pinned ? '#f59e0b' : '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(point.x, point.y, Math.max(2, point.radius), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  const com = centerOfMass(Object.values(ragdoll.points));
+  ctx.save();
+  ctx.fillStyle = 'rgba(248,113,113,0.9)';
+  ctx.beginPath();
+  ctx.arc(com.x, com.y, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#64748b';
+  ctx.font = '11px ui-monospace, monospace';
+  ctx.fillText('COM', com.x + 7, com.y + 4);
+  ctx.restore();
+
+  const speed = Math.max(...Object.values(ragdoll.points).map((p) => Math.hypot(p.x - p.px, p.y - p.py) * 60));
+  hud.textContent = `points ${Object.keys(ragdoll.points).length} · gravity ${ragdoll.world.gravity} · fastest joint ${speed.toFixed(0)} px/s · click to blast`;
+
+  requestAnimationFrame(frame);
+}
+
+spawn();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
